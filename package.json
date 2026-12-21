@@ -11,9 +11,13 @@
     "build": "next build",
     "lint": "eslint . --max-warnings=0",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:foundation": "node --test tests/foundation.test.mjs",
-    "check": "npm run lint && npm run typecheck && npm run build && npm run test:foundation && npm run test:content",
-    "test:content": "node --test tests/unit/articles.test.mjs tests/content-export.test.mjs"
+    "test:foundation": "vitest run tests/foundation.test.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:integration",
+    "test:content": "vitest run tests/unit/articles.test.mjs tests/content-export.test.mjs",
+    "test:unit": "vitest run tests/unit --coverage",
+    "test:integration": "vitest run tests/foundation.test.mjs tests/content-export.test.mjs",
+    "test:e2e": "playwright test",
+    "preview": "node scripts/serve-static.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -32,16 +36,19 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.3",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/hast": "3.0.5",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
     "postcss": "8.5.35",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.76.0"
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
   }
 }

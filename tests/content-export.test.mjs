@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test } from "vitest";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 
 const generated = new URL("../out/", import.meta.url);
 const read = (file) => readFileSync(new URL(file, generated), "utf8");
@@ -31,7 +32,7 @@ test("nenhuma parte do rascunho é publicada nos arquivos estáticos, inclusive 
       else for (const marker of forbidden) assert.ok(!readFileSync(file).includes(marker), file + ": " + marker);
     }
   }
-  walk(new URL("../out/", import.meta.url).pathname);
+  walk(fileURLToPath(generated));
 });
 
 test("sitemap da fundação não inclui conteúdo não indexável e robots bloqueia rastreio", () => {

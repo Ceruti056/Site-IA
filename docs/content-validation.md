@@ -38,27 +38,17 @@ O modelo de página mantém um H1 gerado pelo título, metadados de descrição/
 
 `generateStaticParams` enumera apenas estados exportáveis; não há rota de rascunho. O site inteiro ainda tem `noindex, nofollow`; `robots.txt` bloqueia rastreio e `sitemap.xml` é um artefato de fundação vazio, não destinado a submissão. A indexação efetiva será habilitada em etapa aprovada; canonical, dados estruturados reais e sitemap completo de produção são pendentes. O exemplo é acessível localmente via link explícito na home e não deve ser hospedado publicamente; retirar ou isolar a fixture antes da publicação. Deve haver pelo menos uma rota de artigo na exportação enquanto `/artigos/[slug]` existir.
 
-## Reproduzir
+## Reproduzir (atualizado na etapa 1.6)
 
 ```bash
 npm ci
 npm run check
-npm audit
-python3 -m http.server 8097 --bind 127.0.0.1 --directory out
+npm audit --audit-level=moderate
+npx playwright install chromium
+npm run test:e2e -- --grep "artigo:"
 ```
 
-Em outro terminal, com Playwright e Chromium disponíveis:
-```bash
-PLAYWRIGHT_MODULE=/caminho/absoluto/playwright/index.js \
-GAVENX_CHROMIUM_PATH=/caminho/para/chromium \
-node tests/layout.browser.mjs
-
-PLAYWRIGHT_MODULE=/caminho/absoluto/playwright/index.js \
-GAVENX_CHROMIUM_PATH=/caminho/para/chromium \
-node tests/content.browser.mjs
-```
-
-Use as variáveis apenas se necessárias. Playwright formal, Vitest e GitHub Actions permanecem na etapa 1.6. O roteiro de conteúdo verifica quatro viewports, metadata, rotas, resposta 404 para rascunho e desconhecido, recarga direta, nota, tabela com rolagem pelo teclado, contraste de combinações selecionadas e ausência de overflow/erros/requisições externas. A regressão estática verifica todos os arquivos de `out/` contra marcadores fictícios de rascunho.
+O Playwright inicia o servidor de teste automaticamente. O roteiro de conteúdo verifica quatro viewports, metadata, rotas, resposta 404 para rascunho e desconhecido, recarga direta, nota, tabela com rolagem pelo teclado, contraste de combinações selecionadas e ausência de overflow/erros/requisições externas. A regressão estática verifica todos os arquivos de `out/` contra marcadores fictícios de rascunho. O roteiro manual continua disponível com `npm run preview` e, em outro terminal, `node tests/content.browser.mjs`. Veja [ci-validation.md](ci-validation.md).
 
 ## Evidências observadas
 
@@ -67,4 +57,4 @@ Use as variáveis apenas se necessárias. Playwright formal, Vitest e GitHub Act
 - Rota de demonstração gerada, sitemap sem URLs, robots bloqueando rastreio. Rascunho e rota desconhecida retornaram 404 no servidor local (nenhum arquivo do rascunho em out/). Varredura de todos os artefatos verificou slug, título e marcador de corpo fictícios, inclusive payloads.
 - Chromium 158.0.8127.0: home e artigo aprovados em 360, 390, 768 e 1440 px; rolagem horizontal restrita à tabela em mobile; foco e teclado; sem erros de página/console/rede. Capturas inspecionadas. Contraste mínimo dos pares testados: 4,81:1 no artigo e 5,15:1 na home.
 - `npm audit`: zero vulnerabilidades conhecidas detectadas nesta execução. Node emite aviso não impeditivo de detecção de módulo ES ao importar TypeScript no teste nativo; npm emite aviso de configuração de proxy do ambiente. Nenhum erro de lint.
-- Pendentes: testes formais no CI, varredura de segredos, navegadores adicionais/leitores de tela, revisão editorial, SEO completo e homologação de hospedagem. Controles de autenticação, banco, TLS, cookies, headers, rate limit e alertas permanecem fora do escopo desta etapa. Pagamentos não se aplicam ao MVP.
+- Pendências registradas ao término da etapa 1.5: testes formais no CI, varredura de segredos, navegadores adicionais/leitores de tela, revisão editorial, SEO completo e homologação de hospedagem. A etapa 1.6 cobre a preparação de CI e varredura; consulte suas evidências em [ci-validation.md](ci-validation.md). Controles de autenticação, banco, TLS, cookies, headers, rate limit e alertas permanecem fora do escopo desta etapa. Pagamentos não se aplicam ao MVP.

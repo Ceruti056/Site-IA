@@ -6,7 +6,7 @@ import tseslint from "typescript-eslint";
 
 // Configuração direta dos plugins para manter ESLint 10 compatível.
 export default defineConfig([
-  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", "out/**", "build/**", "coverage/**", "playwright-report/**", "test-results/**", "next-env.d.ts"]),
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { ...next.configs["core-web-vitals"], files: ["src/**/*.{ts,tsx}"] },

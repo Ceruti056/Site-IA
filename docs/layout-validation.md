@@ -10,23 +10,16 @@ Referência: etapa 1.3, commit `a5a7e4a4c5b70b84e1f3c3235b88746a6902d0b1` em `fe
 - Paleta original preservada; tons auxiliares definidos para legibilidade. Ilustração abstrata original em CSS, sem fontes ou imagens externas. Não é logotipo definitivo.
 - Exportação estática e noindex/nofollow mantidos. Nenhum serviço externo, domínio, banco, usuário, autenticação, favorito, campanha, anúncio, rastreador, newsletter ou operação de publicação foi criado.
 
-## Reproduzir
+## Reproduzir (atualizado na etapa 1.6)
 
 ```bash
 npm ci
 npm run check
-python3 -m http.server 8097 --bind 127.0.0.1 --directory out
+npx playwright install chromium
+npm run test:e2e -- --grep "home:"
 ```
 
-Em outro terminal, com Playwright e Chromium disponíveis (ferramentas de teste em ambiente isolado até a etapa 1.6):
-
-```bash
-PLAYWRIGHT_MODULE=/caminho/absoluto/para/playwright/index.js \
-GAVENX_CHROMIUM_PATH=/caminho/para/chromium \
-node tests/layout.browser.mjs
-```
-
-Se disponíveis na instalação local de Playwright, omita as duas variáveis. Opcionalmente use `GAVENX_SCREENSHOTS` para gerar capturas locais. O roteiro verifica que não há requisições HTTP a serviços externos durante o teste; o servidor é local e serve somente `out/`. O roteiro não instala dependências nem é executado automaticamente no CI.
+O Playwright inicia automaticamente o servidor de teste local. Para executar o roteiro manual anterior, inicie `npm run preview` em um terminal e `node tests/layout.browser.mjs` em outro. Se necessário, use `GAVENX_CHROMIUM_PATH` para um Chromium já instalado e `GAVENX_SCREENSHOTS` para gerar capturas locais. Consulte [ci-validation.md](ci-validation.md).
 
 ## Evidências da etapa 1.4
 
@@ -38,7 +31,7 @@ Se disponíveis na instalação local de Playwright, omita as duas variáveis. O
 
 ## Pendências para as próximas etapas
 
-- Conteúdo MDX (1.5), testes formais Vitest/Playwright e CI (1.6); teste de tabelas de artigos na etapa de modelos/conteúdo.
+- A etapa 1.5 acrescentou a leitura MDX e a validação do artigo; a etapa 1.6 integrou os roteiros aos runners de teste e configurou o CI. Os resultados originais da etapa 1.4 acima permanecem históricos.
 - Validar Safari/Firefox, leitores de tela, textos e tabelas de artigos e configurações reais de hospedagem.
 - RLS, MFA, sessões e demais controles backend; TLS, cabeçalhos de segurança, homologação protegida e configurações do painel; nenhuma afirmação de que a produção está segura. O controle de pagamentos não se aplica ao MVP. Auditoria de dependências não substitui auditoria completa, varredura de segredos ou CI.
 

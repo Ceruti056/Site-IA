@@ -30,13 +30,15 @@ npm ci
 npm run dev
 ```
 
-Para validar a fundação e gerar os arquivos estáticos:
+Para validar a fundação, gerar o export estático e executar os testes de navegador:
 
 ```bash
 npm run check
+npx playwright install chromium
+npm run test:e2e
 ```
 
-O build de exportação estática gera o diretório `out/`, destinado futuramente ao document root do domínio na HostGator. Para inspecioná-lo sem depender do runtime Next.js, sirva esse diretório com um servidor HTTP estático local. O módulo de autenticação e o backend serão implementados nas fases autorizadas.
+O build de exportação estática gera o diretório `out/`, destinado futuramente ao document root do domínio na HostGator. Para inspecioná-lo sem depender do runtime Next.js, execute `npm run preview` (servidor de teste local em http://127.0.0.1:8097/). O Playwright inicia e encerra o servidor automaticamente; não execute preview em paralelo com os E2E. O módulo de autenticação e o backend serão implementados nas fases autorizadas.
 
 A página de fundação usa metadados `noindex, nofollow`. Não publicar este artefato; a homologação exigirá controle de acesso separado.
 
@@ -46,7 +48,7 @@ Os arquivos ficam em `content/pt-BR/artigos/` e têm metadados YAML validados an
 
 ## Validação visual
 
-O roteiro manual em `tests/layout.browser.mjs` verifica a navegação no HTML exportado, em 360, 390, 768 e 1440 px. Consulte [docs/layout-validation.md](docs/layout-validation.md) para o procedimento, resultados e limitações. A instalação de Playwright no projeto e a integração ao CI estão reservadas à etapa 1.6.
+O Playwright executa a home e o artigo no Chromium em 360, 390, 768 e 1440 px. O Vitest valida unidades e arquivos estáticos. O workflow em `.github/workflows/ci.yml` valida pushes e pull requests para main, faz auditoria de dependências e varredura de segredos, e guarda artefatos de build e relatórios durante sete dias, sem publicação automática. Consulte [docs/ci-validation.md](docs/ci-validation.md) para os comandos, evidências e limitações.
 
 ## Segurança
 
