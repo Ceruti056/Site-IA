@@ -1,0 +1,8 @@
+# Somente o módulo experimental. Não vincula projeto ou ambiente de produção.
+project_id = "gavenx-poc-local"
+
+[functions.gavenx-poc]
+# O gateway espera Authorization Bearer; esta PoC autentica via cookie.
+# O handler valida JWT no Auth e a sessão ativa antes de qualquer dado privado.
+verify_jwt = false
+entrypoint = "./functions/gavenx-poc/index.ts"

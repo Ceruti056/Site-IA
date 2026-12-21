@@ -10,14 +10,15 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "next typegen && tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit && tsc -p tsconfig.poc.json",
     "test:foundation": "vitest run tests/foundation.test.mjs",
     "check": "npm run lint && npm run typecheck && npm run test:unit && npm run build && npm run test:integration",
     "test:content": "vitest run tests/unit/articles.test.mjs tests/content-export.test.mjs",
     "test:unit": "vitest run tests/unit --coverage",
     "test:integration": "vitest run tests/foundation.test.mjs tests/content-export.test.mjs",
     "test:e2e": "playwright test",
-    "preview": "node scripts/serve-static.mjs"
+    "preview": "node scripts/serve-static.mjs",
+    "test:poc:browser": "node tests/poc/browser.mjs"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -34,6 +35,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.3",
     "@playwright/test": "1.66.1",

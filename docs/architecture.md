@@ -36,7 +36,7 @@ O Plano M é hospedagem compartilhada com cPanel, SSL e suporte a domínios/subd
 
 Configurar output: 'export' e gerar out/. Enumerar rotas de artigos/categorias no build com generateStaticParams. Gerar sitemap, robots, canonical, metadata, HTML dos artigos. Otimizar imagens previamente ou usar loader compatível. Verificar barras finais, redirects, erros e cabeçalhos no ambiente de homologação da HostGator. Não usar recursos que exijam o runtime Next.js, como Server Actions, handlers dinâmicos, cookies de servidor, ISR, proxy ou otimização de imagens do runtime. Todo recurso dinâmico passa pelo backend.
 
-## 3. Prova de conceito do backend (não executada)
+## 3. Prova de conceito do backend (validação local; homologação remota pendente)
 
 Candidata: Supabase Edge Functions em TypeScript/Deno; API em subdomínio próprio, por exemplo api.gavenx.com. Domínio personalizado Supabase requer plano pago e adicional. Não contratar nem alterar DNS durante a preparação.
 
@@ -49,6 +49,8 @@ Critérios eliminatórios:
 6. E-mail: Supabase Auth utiliza SMTP customizado Brevo. Edge Functions não tentam SMTP nas portas 25/587, bloqueadas; outros envios utilizam API HTTPS exclusivamente no servidor.
 7. Plano e ambiente: avaliar custo, domínio, limites e possibilidade de integração; usar somente projeto isolado e dados fictícios, após autorização.
 8. Deploy: testar compatibilidade entre versões do site e da API e rollback.
+
+A etapa 1.7 tem uma PoC local isolada, incluindo RLS PostgreSQL com Auth emulado e teste de cookies em Chromium: sessão same-site funciona sob bloqueio de cookies de terceiros; cross-site no domínio incongruente falha. O runtime é candidato condicional; a verificação real do gateway, Supabase Auth, MFA e rollback continua pendente. Consulte [backend-poc.md](backend-poc.md) para evidências e limitações. Nenhum projeto real foi modificado.
 
 Se a candidata não atender os critérios de sessão/segurança, manter o backend externo em TypeScript e recomendar outro runtime compatível com subdomínio e cookies protegidos. Supabase Auth independe do runtime do backend.
 

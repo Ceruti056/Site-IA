@@ -50,6 +50,10 @@ Os arquivos ficam em `content/pt-BR/artigos/` e têm metadados YAML validados an
 
 O Playwright executa a home e o artigo no Chromium em 360, 390, 768 e 1440 px. O Vitest valida unidades e arquivos estáticos. O workflow em `.github/workflows/ci.yml` valida pushes e pull requests para main, faz auditoria de dependências e varredura de segredos, e guarda artefatos de build e relatórios durante sete dias, sem publicação automática. Consulte [docs/ci-validation.md](docs/ci-validation.md) para os comandos, evidências e limitações.
 
+## Backend experimental
+
+A PoC TypeScript/Deno em `supabase/functions/gavenx-poc/` não integra o frontend e não é uma API de produção. Testes locais de sessão, origens HTTPS e RLS estão em [docs/backend-poc.md](docs/backend-poc.md). Execute `npm run test:poc:browser` (Chromium e OpenSSL). Validação hospedada e decisão definitiva do runtime ainda pendentes. Não aplicar a fixture SQL nem implantar a função em projeto real.
+
 ## Segurança
 
 Nunca armazenar credenciais, dados pessoais ou tokens neste repositório. Configurações sensíveis deverão permanecer nos ambientes protegidos correspondentes.

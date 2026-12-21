@@ -22,3 +22,7 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 .vercel/
+
+# Estado local da CLI Supabase (nunca versionar vínculo com projeto)
+/supabase/.temp/
+/supabase/.branches/

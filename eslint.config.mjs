@@ -11,6 +11,7 @@ export default defineConfig([
   ...tseslint.configs.recommended,
   { ...next.configs["core-web-vitals"], files: ["src/**/*.{ts,tsx}"] },
   { ...hooks.configs.flat.recommended, files: ["src/**/*.{ts,tsx}"] },
-  { files: ["tests/**/*.mjs"], languageOptions: { globals: { URL: "readonly" } } },
+  { files: ["tests/**/*.mjs"], languageOptions: { globals: { URL: "readonly", Request: "readonly", Response: "readonly", Headers: "readonly", TextEncoder: "readonly", fetch: "readonly", setTimeout: "readonly" } } },
+  { files: ["tests/poc/browser.mjs"], languageOptions: { globals: { document: "readonly", localStorage: "readonly", sessionStorage: "readonly" } } },
   { files: ["tests/*.browser.mjs"], languageOptions: { globals: { window: "readonly", document: "readonly", location: "readonly", getComputedStyle: "readonly", console: "readonly" } } },
 ]);

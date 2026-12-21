@@ -18,7 +18,7 @@ test("CI executa verificações e preserva o artefato estático sem permissões 
   assert.equal(steps.find(step => step.uses?.startsWith("actions/checkout@")).with["persist-credentials"], false);
   assert.equal(steps.find(step => step.uses?.startsWith("actions/checkout@")).with["fetch-depth"], 0);
   const commands = steps.map(step => step.run ?? "").join("\n");
-  const required = ["gitleaks\" git", "npm ci", "npm audit", "npm run lint", "npm run typecheck", "npm run test:unit", "npm run build", "npm run test:integration", "npx playwright install --with-deps chromium", "npm run test:e2e"];
+  const required = ["gitleaks\" git", "npm ci", "npm audit", "npm run lint", "npm run typecheck", "npm run test:unit", "npm run build", "npm run test:integration", "npx playwright install --with-deps chromium", "npm run test:e2e", "npm run test:poc:browser"];
   let last = -1;
   for (const command of required) {
     const index = commands.indexOf(command);
