@@ -70,7 +70,7 @@ try {
         contrast,
         links: [...document.querySelectorAll("a[href]")].map((a) => {
           const url = new URL(a.href);
-          return url.origin === location.origin && url.pathname === "/" && !!document.getElementById(url.hash.slice(1));
+          return url.origin === location.origin && ((url.pathname === "/" && !!document.getElementById(url.hash.slice(1))) || (url.pathname === "/artigos/exemplo-de-fundacao/" && !url.hash));
         }),
       };
     });

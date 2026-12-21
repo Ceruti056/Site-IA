@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FormatCard } from "@/components/layout/format-card";
 
 export default function Home() {
@@ -30,6 +31,7 @@ export default function Home() {
         <div className="section-heading">
           <h2 id="blog-title">Encontre o conteúdo certo para você</h2>
           <p>Os primeiros artigos estão em preparação.</p>
+          <Link className="article-demo-link" href="/artigos/exemplo-de-fundacao/" prefetch={false}>Ver demonstração técnica de artigo <span aria-hidden="true">→</span></Link>
         </div>
         <div className="format-grid">
           <FormatCard id="guias" title="Guias e tutoriais" tone="primary" symbol={<span className="symbol-guide" />} description="Aprenda, passo a passo, como utilizar ferramentas de IA em situações reais." />

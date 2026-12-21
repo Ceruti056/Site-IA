@@ -32,11 +32,11 @@ body {
 .site-main { flex: 1; }
 .site-container { width: min(100% - 2rem, 74rem); margin-inline: auto; }
 .skip-link {
-  position: fixed; top: .75rem; left: .75rem; z-index: 30; transform: translateY(-170%);
+  position: fixed; top: .75rem; left: .75rem; z-index: 30; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap;
   background: var(--color-brand-secondary); color: white; border-radius: .5rem;
   padding: .7rem 1rem; font-weight: 650;
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus { clip-path: none; width: auto; height: auto; overflow: visible; white-space: normal; }
 section[id], main[id] { scroll-margin-top: 1.5rem; }
 section[id]:focus, main[id]:focus { outline-offset: -3px; }
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
@@ -125,3 +125,40 @@ section[id]:focus, main[id]:focus { outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+/* Leitura editorial: largura de linha controlada e elementos Markdown fluidos. */
+.article-demo-link, .article-back, .article-breadcrumb a {
+  color: var(--color-brand-primary); font-weight: 650;
+  text-decoration: underline; text-underline-offset: .2em; display: inline-flex; align-items: center; min-height: 44px; gap: .4rem;
+}
+.article-shell { max-width: 56rem; padding-block: 1.75rem 3.5rem; }
+.article-breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; color: var(--ink-muted); margin-bottom: 1.2rem; }
+.article-document { padding: clamp(1.15rem, 4vw, 3.5rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); min-width: 0; }
+.article-heading { border-bottom: 1px solid var(--line); margin-bottom: 1.75rem; padding-bottom: 1.5rem; }
+.article-preview { display: inline-block; background: #e8e3ff; color: #392374; padding: .35rem .7rem; font-weight: 700; border-radius: .45rem; margin-bottom: 1rem; }
+.article-heading h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.13; letter-spacing: -.045em; font-weight: 760; overflow-wrap: anywhere; }
+.article-lede { color: var(--ink-muted); font-size: 1.125rem; margin-top: 1rem; }
+.article-meta { display: flex; flex-wrap: wrap; gap: .85rem 2rem; font-size: 1rem; margin-top: 1.4rem; }
+.article-meta dt { font-weight: 700; }
+.article-meta dd { color: var(--ink-muted); margin: 0; }
+.article-prose { font-size: 1.0625rem; line-height: 1.75; overflow-wrap: anywhere; max-width: 75ch; }
+.article-prose > * + * { margin-top: 1rem; }
+.article-prose h2, .article-sources h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 740; margin-top: 2rem; }
+.article-prose h3, .article-prose h4, .article-prose h5, .article-prose h6 { font-size: 1.2rem; font-weight: 720; margin-top: 1.5rem; }
+.article-prose ul, .article-prose ol, .article-sources ul { list-style: revert; padding-inline-start: 1.6rem; }
+.article-prose li + li { margin-top: .35rem; }
+.article-prose a, .article-sources a { color: var(--color-brand-primary); text-decoration: underline; text-underline-offset: .18em; }
+.article-prose blockquote { border-left: 4px solid var(--color-brand-primary); color: var(--ink-muted); background: var(--color-brand-background); padding: .8rem 1rem; border-radius: 0 .6rem .6rem 0; }
+.article-prose .article-note { color: var(--color-brand-text); background: #ece8ff; }
+.article-prose pre { background: var(--color-brand-secondary); color: #f7f6ff; padding: 1rem; border-radius: .6rem; overflow-x: auto; font-size: .95rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.article-prose :not(pre) > code { background: #ece8ff; padding: .1rem .3rem; border-radius: .25rem; font-size: .95em; }
+.article-table-hint { display: none; color: var(--ink-muted); font-size: 1rem; margin-bottom: .4rem; }
+@media (max-width: 47.99rem) { .article-table-hint { display: block; } }
+.article-table { overflow-x: auto; max-width: 100%; border: 1px solid var(--line); border-radius: .6rem; }
+.article-prose table { width: 100%; min-width: 34rem; border-collapse: collapse; text-align: left; font-size: 1rem; }
+.article-prose :is(th,td) { padding: .7rem .85rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.article-prose :is(th,td):first-child { white-space: nowrap; }
+.article-prose th { background: #ece8ff; font-weight: 720; }
+.article-prose tbody tr:last-child td { border-bottom: 0; }
+.article-sources { border-top: 1px solid var(--line); margin-top: 2rem; }
+.article-back { margin-top: 1rem; }
