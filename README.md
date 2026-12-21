@@ -17,9 +17,32 @@ Oferecer conteúdo original, útil e revisado para profissionais, estudantes e p
 
 ## Situação
 
-Projeto em fase de fundação. Ainda não há aplicação executável, banco de produção configurado nem site publicado por este repositório.
+Projeto em fase de fundação. A base estática está na branch `feat/foundation`. A interface de fundação possui um cabeçalho, menu responsivo, página editorial e rodapé. A navegação leva às seções reais da página de fundação; ainda não há artigos, páginas de categoria, conta ou newsletter. Nenhum site foi publicado por este repositório nem há banco de produção configurado.
 
 O desenvolvimento será realizado em branches isoladas, com testes, documentação e revisão antes de merge ou publicação. A branch `feat/foundation` receberá a preparação técnica inicial.
+
+## Desenvolvimento local
+
+Use Node.js 24.x (versão de referência indicada em `.nvmrc`) e npm 11.21.3:
+
+```bash
+npm ci
+npm run dev
+```
+
+Para validar a fundação e gerar os arquivos estáticos:
+
+```bash
+npm run check
+```
+
+O build de exportação estática gera o diretório `out/`, destinado futuramente ao document root do domínio na HostGator. Para inspecioná-lo sem depender do runtime Next.js, sirva esse diretório com um servidor HTTP estático local. O módulo de autenticação, o backend e o conteúdo MDX serão implementados nas fases autorizadas.
+
+A página de fundação usa metadados `noindex, nofollow`. Não publicar este artefato; a homologação exigirá controle de acesso separado.
+
+## Validação visual
+
+O roteiro manual em `tests/layout.browser.mjs` verifica a navegação no HTML exportado, em 360, 390, 768 e 1440 px. Consulte [docs/layout-validation.md](docs/layout-validation.md) para o procedimento, resultados e limitações. A instalação de Playwright no projeto e a integração ao CI estão reservadas à etapa 1.6.
 
 ## Segurança
 
