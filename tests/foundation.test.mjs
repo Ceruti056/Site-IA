@@ -53,7 +53,31 @@ test("manifesto possui versões exatas e build automatizável", () => {
 test("build entrega HTML público estático e impede indexação prematura", () => {
   const html = read("out/index.html");
   assert.match(html, /<html[^>]*lang="pt-BR"/);
-  assert.match(html, /<h1[^>]*>Gavenx<\/h1>/);
+  assert.match(html, /<h1[^>]*>Inteligência artificial,/);
+  assert.match(html, /aria-label="Gavenx — início"/);
   assert.match(html, /<meta[^>]*name="robots"[^>]*content="noindex, nofollow"/);
   assert.ok(existsSync(new URL("../out/404.html", import.meta.url)));
+});
+
+test("layout editorial possui landmarks, atalho de teclado e regiões de navegação", () => {
+  const html = read("out/index.html");
+  assert.match(html, /<header\b/);
+  assert.match(html, /<nav\b[^>]*aria-label="Navegação principal"/);
+  assert.match(html, /<main\b[^>]*id="conteudo-principal"/);
+  assert.match(html, /<footer\b/);
+  assert.match(html, /href="#conteudo-principal"[^>]*>Ir para o conteúdo/);
+  assert.match(html, /<button\b[^>]*aria-expanded="false"[^>]*aria-controls="navegacao-principal"/);
+});
+
+test("links da fundação têm destinos existentes e não há simulação de cadastro", () => {
+  const html = read("out/index.html");
+  for (const target of ["inicio", "blog", "guias", "reviews", "comparativos", "sobre"]) {
+    assert.match(html, new RegExp('id="' + target + '"'));
+    assert.match(html, new RegExp('href="/?#' + target + '"'));
+  }
+  const anchors = [...html.matchAll(/<a\s[^>]*href="\/?#([^"]+)"/g)];
+  for (const [, target] of anchors) {
+    assert.ok(html.includes('id="' + target + '"'), "destino ausente: " + target);
+  }
+  assert.doesNotMatch(html, /<form\b|href="\/(?:login|cadastro|favoritos)\//);
 });

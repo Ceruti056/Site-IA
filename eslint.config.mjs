@@ -12,4 +12,5 @@ export default defineConfig([
   { ...next.configs["core-web-vitals"], files: ["src/**/*.{ts,tsx}"] },
   { ...hooks.configs.flat.recommended, files: ["src/**/*.{ts,tsx}"] },
   { files: ["tests/**/*.mjs"], languageOptions: { globals: { URL: "readonly" } } },
+  { files: ["tests/layout.browser.mjs"], languageOptions: { globals: { window: "readonly", document: "readonly", location: "readonly", getComputedStyle: "readonly", console: "readonly" } } },
 ]);
