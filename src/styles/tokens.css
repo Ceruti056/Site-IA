@@ -1,0 +1,8 @@
+@theme static {
+  --color-brand-primary: #6d4aff;
+  --color-brand-secondary: #14112b;
+  --color-brand-accent: #22d3ee;
+  --color-brand-background: #f7f6ff;
+  --color-brand-text: #15122b;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

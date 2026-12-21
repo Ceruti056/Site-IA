@@ -1,0 +1,24 @@
+# Dependências e artefatos gerados
+/node_modules/
+/.next/
+/out/
+/build/
+/coverage/
+/test-results/
+/playwright-report/
+next-env.d.ts
+*.tsbuildinfo
+
+# Credenciais e configurações locais
+.env*
+!.env.example
+*.pem
+*.key
+
+# Logs e arquivos locais
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+.vercel/
